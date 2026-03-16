@@ -1,89 +1,93 @@
 # TODO: Proyecto Sistema Académico SICEUDO (Modernización Frontend)
 
-Esta lista de tareas consolida todos los requerimientos especificados en el Roadmap y en el Documento de Especificación Técnica, organizada por fases lógicas de desarrollo.
+Lista de tareas exhaustiva para la IA desarrolladora, basada en el Roadmap y el Spec (Fase Funcional y Módulo Auth).
 
 ## Fase 1: El Esqueleto (Arquitectura y Rutas)
-- [ ] Inicializar el proyecto usando Vite (React 18+) y configurar Tailwind CSS.
-- [ ] Instalar dependencias clave: `react-router-dom`, `zustand`, `axios`, biblioteca de iconos (ej. `lucide-react`) y cualquier librería auxiliar necesaria (ej. react-toastify).
-- [ ] Generar la estructura de directorios modularizada: `/src/components`, `/src/features`, `/src/layouts`, `/src/services`, `/src/store`.
-- [ ] Configurar variables de entorno en archivo local (ej. `.env` con `VITE_N8N_WEBHOOK_URL`).
-- [ ] Configurar el enrutador en `src/router.jsx` usando `react-router-dom` definiendo TODAS las rutas en base al menú (Sección 4.A del Spec).
-- [ ] Crear componentes de marcador de posición vacíos (`<div>Página X</div>`) para asociarlos a sus respectivas rutas tempranas.
-- [ ] Importar y montar el Provider de Rutas en `src/App.jsx`.
+- [x] Inicializar el proyecto localmente usando Vite (React 18+) y configurar Tailwind CSS.
+- [x] Instalar dependencias clave: `react-router-dom`, `zustand`, `axios`, iconos (`lucide-react`) y `react-toastify`.
+- [x] Generar la estructura de directorios modularizada: `/src/components`, `/src/features`, `/src/layouts`, `/src/services`, `/src/store`.
+- [x] Configurar variables de entorno local (`.env` con `VITE_N8N_WEBHOOK_URL`).
+- [x] Configurar el enrutador en `src/router.jsx` usando `react-router-dom` con TODAS las rutas basadas en el menú del Spec.
+- [x] Crear componentes placeholder (`<div>Página X</div>`) para asociarlos a las rutas tempranas.
+- [x] Importar y montar el Provider de Rutas en `src/App.jsx`.
 
 ## Fase 2: El Cascarón (Layouts y Navegación)
-- [ ] Configurar el Design System base en Tailwind según Spec (Color primario: `bg-blue-800`, secundario: `bg-orange-500`, surface: `bg-slate-50`, tipografía, variables para `rounded-lg` y sombras).
-- [ ] Implementar un componente/sistema global de notificaciones y toast.
-- [ ] Implementar componente de Modales de confirmación para ser utilizado en cualquier acción destructiva a futuro.
-- [ ] Desarrollar `StudentLayout.jsx`: Contenedor principal para usuarios logueados que incorpore un Topbar y un Sidebar.
-- [ ] Desarrollar el Sidebar Lateral:
-    - [ ] Debe ser responsivo (Ocultable u off-canvas en pantallas móviles `<1080p`).
-    - [ ] Renderizar menús tipo Acordeón para agrupar módulos exactamente como dicta el Spec:
-        - Inicio
-        - Admisión (Actualizar Datos, Inscripción Regulares, Citas de Inscripción)
-        - Reportes (Taquilla DACE)
-        - Solicitudes (Asig. en Paralelo, Excesos de Créditos, Apelación, Cursos Dirigidos, Cambio de Especialidad, Carrera Simultánea, Retiros, Reingreso, Anular Solicitud, Carnet, Ver Solicitudes, Traslados)
-        - Administración (Cambiar Contraseña)
-        - Consultas (Prosecución Académica)
-        - Caja Estudiantil (Estado de Cuenta, Ingresar Depósito, Solicitar Documento)
-        - Cerrar Sesión
-- [ ] Diseñar y desarrollar Widgets de Panel Derecho (Dashboard):
-    - [ ] Widget de Calendario Académico (Fechas clave).
-    - [ ] Widget de Descargas (Links simulados para pensums, horarios, etc.).
-    - [ ] Widget de Soporte (Contacto visible al DACE: `compu.anzoategui@udo.edu.ve`).
+- [x] Configurar el Design System base en Tailwind (Primary: `bg-blue-800`, Secondary: `bg-orange-500`, Surface: `bg-slate-50`, tipografía, `rounded-lg`).
+- [x] Implementar sistema global de notificaciones (Toast) y un componente de Modales de confirmación.
+- [x] Desarrollar `StudentLayout.jsx`: Contenedor principal para usuarios logueados con Topbar y Sidebar.
+- [x] Desarrollar Sidebar Lateral responsivo (ocultable en móviles `< 1080p`) con menús tipo Acordeón:
+  - [x] Inicio
+  - [x] Admisión (Actualizar Datos, Inscripción Regulares, Citas de Inscripción)
+  - [x] Reportes (Taquilla DACE)
+  - [x] Solicitudes (Asig. en Paralelo, Excesos de Créditos, Apelación, Cursos Dirigidos, Cambio de Especialidad, Carrera Simultánea, Retiros, Reingreso, Anular Solicitud, Carnet, Ver Solicitudes, Traslados)
+  - [x] Administración (Cambiar Contraseña)
+  - [x] Consultas (Prosecución Académica)
+  - [x] Caja Estudiantil (Estado de Cuenta, Ingresar Depósito, Solicitar Documento)
+  - [x] Cerrar Sesión
+- [x] Diseñar y desarrollar Widgets de Panel Derecho (Dashboard):
+  - [x] Widget de Calendario Académico.
+  - [x] Widget de Descargas (Links simulados).
+  - [x] Widget de Soporte (Contacto DACE: `compu.anzoategui@udo.edu.ve`).
 
 ## Fase 3: El Cerebro (Mock Data y Estado Global)
-- [ ] Crear `src/services/mockData.js`:
-    - [ ] JSON con estructura realista de un estudiante en sesión.
-    - [ ] JSON de feed de Noticias para el portal.
-    - [ ] JSON de histórico académico completo (asignaturas, notas, medidas, récord de caja, citas, etc.).
-- [ ] Desarrollar store en `src/store/useStore.js` con Zustand.
-    - [ ] Estado para manejar `isAuthenticated` e información del `user`.
-    - [ ] Estado y acciones para leer/escribir sobre la mock data temporal (promesas simuladas para estados de carga en UI).
+- [x] Crear `src/services/mockData.js` con:
+  - [x] JSON del estudiante en sesión.
+  - [x] JSON de feed de Noticias ficticio.
+  - [x] JSON del histórico académico (asignaturas, notas, récord de caja, citas, etc.) y preguntas de seguridad dinámicas.
+- [x] Desarrollar el store global en `src/store/useStore.js` con Zustand:
+  - [x] Manejo de `isAuthenticated` y datos del `user`.
+  - [x] Acciones para leer/escribir sobre el mock data (simulando promesas/tiempos de carga).
+  - [x] Persistencia de Theme (Dark/Light mode).
 
-## Fase 4: La Cara Pública (Landing y Chatbot)
-- [ ] Desarrollar `PublicLayout.jsx`: Contenedor sin Sidebar para visitantes y login.
-- [ ] Construir la Landing Page principal renderizando la iteración de Noticias (blog style) provenientes del `mockData.js`.
-- [ ] Construir `<ChatbotWidget />`:
-    - [ ] Flotando en esquina inferior derecha de la Landing/Pública.
-    - [ ] Interfaz de mensajes (Usuario / Bot).
-    - [ ] Dejar la lógica `handleSubmit` preconfigurada y comentada para hacer el POST vía fetch/Axios hacia el webhook de n8n.
+## Fase 4: La Cara Pública (Landing y Chatbot) - Re-estructuración del Login SICEUDO
+*Esta fase ahora implementa el diseño "Split-Screen" (Panel Autenticación + Cartelera).*
+- [x] Desarrollar widget `ServerClock.jsx` que se actualice cada segundo.
+- [x] Desarrollar `PublicSplitLayout.jsx` (Flex/Grid responsivo: Panel izquierdo 35% desktop, apilado en móvil).
+- [x] Desarrollar `LoginForm.jsx` (Panel Izquierdo): 
+  - [x] Header con `<ThemeToggle />` y placeholders para Logos UDO/SICEUDO.
+  - [x] Inputs de Cédula/Usuario y Contraseña (con toggle show/hide de Lucide).
+  - [x] **REGLA CRÍTICA:** No incluir NINGÚN enlace o botón de "Registro".
+  - [x] Integrar el `ServerClock.jsx` en el footer de este panel.
+- [x] Desarrollar `NewsShowcase.jsx` (Panel Derecho):
+  - [x] Imagen de cobertura con degradado oscuro (`bg-gradient`).
+  - [x] Hero Text de bienvenida.
+  - [x] Tarjetas de "Últimas Noticias" consumiendo `mockData.js`, usando efecto glassmorphism (`backdrop-blur-md`).
+- [x] Actualizar `router.jsx` para que `/` y `/login` usen el nuevo `PublicSplitLayout` sin romper las rutas de `/estudiante`.
+- [x] Construir `<ChatbotWidget />` flotante (esquina inferior derecha) con lógica (comentada) para hacer fetch POST hacia `VITE_N8N_WEBHOOK_URL`.
 
 ## Fase 5: Formularios Estrictos (Datos, Caja y Seguridad)
-> *NOTA GENERAL:* Todo botón de submit debe tener estado de `loading`, todo éxito o fallo debe generar un `Toast` visual, y no debe haber acciones críticas sin modales de re-confirmación.
-
-- **Fase 5A: Datos y Carnet**
-    - [ ] Desarrollar vista 'Actualizar Datos':
-        - [ ] Dividido visualmente en dos bloques (Tarjetas o Acordeones).
-        - [ ] Bloque 1 - Datos Personales: Contemplar todos los campos del spec (Etnia, Privado Libertad, Dirección Textarea, etc.).
-        - [ ] Bloque 2 - Datos Académicos: Bachillerato, Promedio, Plantel, RUSNIES, etc.
-    - [ ] Desarrollar vista 'Solicitud de Carnet':
-        - [ ] Panel superior de vista en solo lectura de (Cédula, Nombre, Especialidad, Estatus, Email).
-        - [ ] Sistema UI de subida de fotos mostrando instrucciones estrictas en texto: (Tamaño máx 1MB, dimensiones 180x240 px, relación 3:4, fondo blanco, 70% cara, sin accesorios).
-- **Fase 5B: Caja y Contraseña**
-    - [ ] Desarrollar vista 'Ingresar Depósito':
-        - [ ] Mostrar alerta condicional referente a fechas de depósito válida.
-        - [ ] Input de Depósito con "Validación Estricta": Solo acepta los **últimos 8 dígitos** numéricos e impedir validación de ceros a la izquierda.
-        - [ ] Checkbox obligatorio condicional: "¿Utilizó Mercantil en Línea?".
-    - [ ] Desarrollar vista 'Cambiar Contraseña':
-        - [ ] Inputs (Actual, Nueva, Repetir Nueva). Validación obligatoria: `> 6` caracteres.
-        - [ ] Incluir obligatoriamente la lógica de Tres (3) Drop-downs de preguntas de seguridad dinámicas generadas desde el mock (ej. "¿Tu año de ingreso fue X?").
+*Regla General: Estados de loading en botones, uso de Toasts y Modales de confirmación para acciones críticas.*
+- **Sub-fase 5A: Datos y Carnet**
+  - [x] Desarrollar vista 'Actualizar Datos':
+    - [x] Bloque 1: Datos Personales (Etnia, Privado Libertad, Textarea para Dirección, etc.).
+    - [x] Bloque 2: Datos Académicos (Bachillerato, Promedio, RUSNIES, etc.).
+  - [x] Desarrollar vista 'Solicitud de Carnet':
+    - [x] Panel de lectura de datos actuales (Cédula, Nombre, etc.).
+    - [x] Uploader de foto con instrucciones en texto (Max 1MB, 180x240 px, fondo blanco, 70% cara).
+- **Sub-fase 5B: Caja y Contraseña**
+  - [x] Desarrollar vista 'Ingresar Depósito':
+    - [x] Alerta condicional sobre fechas límite.
+    - [x] Input de Depósito con "Validación Estricta" (solo últimos 8 números, sin ceros a la izquierda).
+    - [x] Checkbox obligatorio: "¿Utilizó Mercantil en Línea?".
+  - [x] Desarrollar vista 'Cambiar Contraseña':
+    - [x] Inputs y validación estricta (> 6 caracteres).
+    - [x] 3 Drop-downs obligatorios de Preguntas de Seguridad dinámicas del mock data.
 
 ## Fase 6: Tablas de Alta Densidad (Prosecución Académica)
-- [ ] Diseñar el componente Table base según el UI/UX exigido (bordes redondeados, colores de header suaves, hover de fila on-mouse-over).
-- [ ] Desarrollar vista de 'Prosecución Académica' (Basado en la sub-sección 5.6 del Spec) fraccionada en 6 componentes de lectura interconectados al MockData:
-    - [ ] (1) Datos Académicos Generales (Especialidad, estatus actual, ingreso).
-    - [ ] (2) Cita de Inscripción (Día, hora).
-    - [ ] (3) Semestre Actual (Tabla de asignaturas con estado, veces repetidas).
-    - [ ] (4) Resumen Académico: Tabla cruzada (inscritos/aprobados/cursados). *Debe calcular el Promedio General de Notas matemáticamente.*
-    - [ ] (5) Solicitudes: Tabla del historial de tramites estatus.
-    - [ ] (6) Medidas Académicas: Tabla con sanciones o medidas tomadas sobre código de asignatura.
+- [x] Diseñar el componente `Table` base con UI/UX moderno (bordes redondeados, hover).
+- [x] Desarrollar vista de 'Prosecución Académica' usando `mockData.js`, con las 6 secciones de lectura:
+  - [x] Datos Académicos Generales.
+  - [x] Citas de Inscripción.
+  - [x] Semestre Actual (código, asignatura, veces repetidas, estatus).
+  - [x] Resumen Académico: Tabla cruzada y **cálculo matemático del Promedio General de Notas**.
+  - [x] Solicitudes (historial, oficio, estatus).
+  - [x] Medidas Académicas (sanciones, código asignatura, veces rep).
 
 ## Fase 7: El "Jefe Final" (Wizard de Inscripción)
-- [ ] Desarrollar el flujo Stepper de 4 pasos para la 'Inscripción Regulares'.
-    - [ ] Paso 1: Pantalla inicial, Iniciar sesión de inscripción y confirmar cita.
-    - [ ] Paso 2: Selección de Asignaturas de la oferta académica.
-        - [ ] *Validación Fuerte:* Calcular sumatoria de créditos seleccionados y arrojar 'Toast' de "Exceso de créditos" si sobrepasa los 20 U/C bloqueando continuar.
-        - [ ] *Validación Fuerte:* Prevenir visualmente agregar materias cuyos horarios hagan Choque entre ellas.
-    - [ ] Paso 3: Resumen Visual/Comprobante pre-impresión estático simulando vista PDF con el horario confirmado.
-    - [ ] Paso 4: Cierre exitoso y desconexión/reset del flujo de Wizard.
+- [x] Desarrollar componente Stepper de 4 pasos para 'Inscripción Regulares'.
+- [x] Paso 1: Pantalla inicial (Iniciar sesión inscripción / confirmar cita).
+- [x] Paso 2: Selección de Asignaturas:
+  - [x] Validación Fuerte 1: Bloquear y notificar con Toast si el estudiante pasa de 20 U/C ("Exceso de créditos").
+  - [x] Validación Fuerte 2: Prevenir visualmente selección si genera "Choque de horario".
+- [x] Paso 3: Comprobante/Resumen Visual pre-impresión simulando ventana PDF.
+- [x] Paso 4: Mensaje de éxito y limpieza/desconexión del flujo Wizard.
